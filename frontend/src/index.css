@@ -1,0 +1,250 @@
+:root {
+  --primary: #ff3e6c;
+  --primary-hover: #e02f5a;
+  --primary-light: #fff0f3;
+  --secondary: #2874f0;
+  --secondary-hover: #125bd4;
+  --accent: #ff9900;
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-glass: rgba(255, 255, 255, 0.85);
+  --header-bg: #0f172a;
+  --header-text: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --border-color: #e2e8f0;
+  --border-focus: #3b82f6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+  cursor: inherit;
+}
+
+html, body {
+  cursor: pointer;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+#root { 
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+a { color: inherit; text-decoration: none; cursor: pointer; }
+
+button {
+  cursor: pointer; border: none; background: none;
+  font-family: inherit;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+button:active { transform: scale(0.98); }
+
+select, summary, label,
+[role="button"], [role="tab"], [role="menuitem"], [role="option"],
+input[type="button"], input[type="submit"], input[type="reset"],
+input[type="checkbox"], input[type="radio"] {
+  cursor: pointer;
+}
+
+/* Maintain proper text editing cursor inside text fields */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+  font-family: inherit;
+}
+
+:disabled, [disabled], .disabled {
+  cursor: not-allowed !important;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+@keyframes slideInUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+.animate-slide-in { animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-pulse-glow { animation: pulseGlow 2s infinite ease-in-out; }
+
+/* ============================================================
+   FLUID RESPONSIVE CONTAINER SYSTEM (Auto-adjusts for all screens)
+   Seamlessly balances left & right margins from Mobile to 4K Ultrawide
+============================================================ */
+.container {
+  width: 100%;
+  max-width: min(96vw, 1720px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 2.2vw, 36px);
+  padding-right: clamp(16px, 2.2vw, 36px);
+}
+
+/* Wide Desktop Screens (1440px - 1920px) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: min(96vw, 1880px);
+    padding-left: clamp(20px, 2.5vw, 44px);
+    padding-right: clamp(20px, 2.5vw, 44px);
+  }
+}
+
+/* Full HD & 2K Monitors (1920px - 2560px) */
+@media (min-width: 1920px) {
+  .container {
+    max-width: min(95vw, 2240px);
+    padding-left: clamp(24px, 2.8vw, 56px);
+    padding-right: clamp(24px, 2.8vw, 56px);
+  }
+}
+
+/* Ultra-wide & 4K Displays (2560px+) */
+@media (min-width: 2560px) {
+  .container {
+    max-width: min(94vw, 2600px);
+    padding-left: clamp(32px, 3.2vw, 72px);
+    padding-right: clamp(32px, 3.2vw, 72px);
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.glass-header {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge-discount {
+  background: linear-gradient(135deg, #ff3e6c 0%, #ff527b 100%);
+  color: white; font-weight: 700; font-size: 11px; letter-spacing: 0.5px;
+  padding: 2px 8px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center;
+  box-shadow: 0 2px 6px rgba(255, 62, 108, 0.3);
+}
+
+.badge-verified {
+  background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  font-size: 11px; font-weight: 600; padding: 2px 7px;
+  border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 4px;
+}
+
+.badge-tag {
+  background: #f1f5f9; color: #475569; font-size: 11px;
+  font-weight: 600; padding: 3px 8px; border-radius: var(--radius-sm);
+}
+
+.hover-lift { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -8px rgba(0, 0, 0, 0.12); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff3e6c 0%, #ff2557 100%);
+  color: #ffffff; font-weight: 600; padding: 10px 20px;
+  border-radius: var(--radius-md); display: inline-flex; align-items: center;
+  justify-content: center; gap: 8px;
+  box-shadow: 0 4px 12px rgba(255, 62, 108, 0.25); font-size: 14px;
+}
+.btn-primary:hover { background: linear-gradient(135deg, #e02f5a 0%, #ea1d4c 100%); box-shadow: 0 6px 16px rgba(255, 62, 108, 0.35); }
+
+.btn-secondary {
+  background: #ffffff; color: var(--text-main); border: 1px solid var(--border-color);
+  font-weight: 600; padding: 10px 20px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;
+}
+.btn-secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+.btn-blue {
+  background: linear-gradient(135deg, #2874f0 0%, #1a62d6 100%);
+  color: white; font-weight: 600; padding: 10px 20px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;
+  box-shadow: 0 4px 12px rgba(40, 116, 240, 0.25);
+}
+.btn-blue:hover { background: #125bd4; }
+
+.btn-amazon {
+  background: linear-gradient(135deg, #ffa41c 0%, #ff8f00 100%);
+  color: #0f172a; font-weight: 700; padding: 10px 20px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;
+  box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
+}
+.btn-amazon:hover { background: #f08800; }
+
+/* ============================================================
+   FULL MOBILE RESPONSIVE SYSTEM  (fixed - no broken braces)
+   Breakpoints: 1024 tablet-landscape | 768 tablet | 480 phone
+============================================================ */
+
+/* Default (desktop): show filter sidebar, hide sticky mobile bar */
+.filter-sidebar-desktop   { display: block; }
+.mobile-sticky-action-bar { display: none; }
+.hide-on-mobile           { display: inherit; }
+
+/* === TABLET & MOBILE: max 768px === */
+@media (max-width: 768px) {
+  .container { padding: 0 12px; }
+
+  /* Hide desktop filter sidebar - mobile uses bottom sheet drawer */
+  .filter-sidebar-desktop { display: none !important; }
+
+  /* Show PDP sticky bottom add-to-bag bar */
+  .mobile-sticky-action-bar { display: flex !important; }
+
+  /* Toggle utility classes */
+  .hide-on-mobile  { display: none !important; }
+  .show-on-mobile  { display: flex !important; }
+}
+
+/* === SMALL PHONES: max 480px === */
+@media (max-width: 480px) {
+  .container { padding: 0 10px; }
+}

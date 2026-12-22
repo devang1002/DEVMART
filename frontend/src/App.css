@@ -1,0 +1,672 @@
+/* App-specific custom layout utilities */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@keyframes megaMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Myntra-style Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ============================================================
+   GLOBAL PREVENT OVERFLOW
+   Ensures entire app never spills horizontally past 100vw
+============================================================ */
+html, body, #root {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* Responsive Table / Content Scroller */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Desktop defaults for PDP Zoom Lightbox Modal */
+.pdp-zoom-pill-mobile {
+  display: none;
+}
+.pdp-zoom-pill-desktop {
+  display: inline;
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE SYSTEM (Strictly <= 768px)
+   DESKTOP VIEW (> 768px) REMAINS 100% UNTOUCHED
+============================================================ */
+@media (max-width: 768px) {
+
+  /* 1. Global Container Padding */
+  .container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Top Header Navigation (2-Row Layout on Mobile) */
+  .header-nav-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 12px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+
+  .header-logo-section {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    gap: 8px !important;
+  }
+
+  .header-actions-section {
+    order: 2 !important;
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  .header-search-section {
+    order: 3 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 2px !important;
+  }
+
+  .header-search-section input {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .header-search-section button {
+    padding: 8px 14px !important;
+  }
+
+  /* Hide textual "Bag Total" on mobile, keep compact icon & count badge */
+  .header-bag-btn {
+    padding: 6px 10px !important;
+    gap: 0 !important;
+  }
+
+  .header-bag-text {
+    display: none !important;
+  }
+
+  .header-role-btn span {
+    display: none !important;
+  }
+
+  .header-profile-dropdown {
+    right: 0 !important;
+    max-width: calc(100vw - 20px) !important;
+    width: 280px !important;
+  }
+
+  /* 3. Category Bar Navigation */
+  .category-nav-tabs {
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 0 4px !important;
+  }
+
+  .category-nav-tabs::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .category-nav-tabs button {
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    height: 48px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Disable hover mega-menu on touch screens */
+  .mega-menu-desktop {
+    display: none !important;
+  }
+
+  /* Active Filters & Breadcrumbs */
+  .category-breadcrumb-bar .container {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+  }
+
+  /* 4. Catalog Header Bar (Title + Sort & Filters) */
+  .catalog-header-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .catalog-title-box h2 {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  .catalog-controls-box {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  .catalog-sort-box {
+    flex: 1 !important;
+    justify-content: space-between !important;
+    padding: 7px 10px !important;
+  }
+
+  .catalog-filter-btn {
+    flex: 1 !important;
+    justify-content: center !important;
+    padding: 7px 12px !important;
+  }
+
+  /* 5. Product Grid: Clean 2-column mobile layout */
+  .product-catalog-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .product-card-item {
+    border-radius: 10px !important;
+  }
+
+  .product-card-item .card-content-area {
+    padding: 8px 9px !important;
+  }
+
+  .product-card-item .card-brand-text {
+    font-size: 11px !important;
+  }
+
+  .product-card-item .card-title-text {
+    font-size: 11px !important;
+    min-height: 28px !important;
+    line-height: 1.25 !important;
+  }
+
+  .product-card-item .card-price-text {
+    font-size: 13.5px !important;
+  }
+
+  .product-card-item .card-mrp-text {
+    font-size: 10.5px !important;
+  }
+
+  .product-card-item .card-discount-tag {
+    font-size: 9.5px !important;
+    padding: 1px 4px !important;
+  }
+
+  .product-card-item .card-offer-pill {
+    font-size: 9.5px !important;
+    padding: 3px 5px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .product-card-item .card-footer-row {
+    font-size: 9.5px !important;
+    padding-top: 5px !important;
+  }
+
+  /* 6. Hero Banner on Mobile */
+  .hero-banner-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 18px 16px 24px 16px !important;
+    min-height: auto !important;
+    gap: 16px !important;
+  }
+
+  .hero-banner-content {
+    max-width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .hero-banner-content h1 {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero-banner-content p {
+    font-size: 12.5px !important;
+  }
+
+  .hero-banner-image-container {
+    width: 100% !important;
+    justify-content: center !important;
+    padding-right: 0 !important;
+  }
+
+  .hero-banner-image-box {
+    width: 100% !important;
+    max-width: 280px !important;
+    height: 160px !important;
+  }
+
+  /* 7. Deals Bar Spotlight */
+  .deals-promo-banner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .deals-spotlight-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* 8. Product Detail Modal (PDP) */
+  .pdp-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .pdp-media-column {
+    position: static !important;
+    width: 100% !important;
+  }
+
+  .pdp-stage-box {
+    height: clamp(280px, 85vw, 380px) !important;
+    border-radius: 12px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .pdp-thumbnails-track {
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    padding-bottom: 4px !important;
+  }
+
+  .pdp-thumbnails-track::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* 8b. PDP Image Zoom / Lightbox Modal Mobile Optimization */
+  .pdp-zoom-overlay {
+    padding: 12px 8px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow-y: auto !important;
+  }
+
+  .pdp-zoom-wrapper {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 96vh !important;
+    gap: 12px !important;
+  }
+
+  .pdp-zoom-stage-card {
+    order: 1 !important;
+    width: calc(100vw - 20px) !important;
+    max-width: 440px !important;
+    height: clamp(340px, 64vh, 490px) !important;
+    border-radius: 16px !important;
+    margin: 0 auto !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .pdp-zoom-thumbnails-strip {
+    order: 2 !important;
+    flex-direction: row !important;
+    max-height: none !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 2px 4px !important;
+    padding-right: 2px !important;
+    gap: 8px !important;
+    justify-content: center !important;
+    scrollbar-width: none !important;
+  }
+
+  .pdp-zoom-thumbnails-strip::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .pdp-zoom-thumbnail-item {
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .pdp-zoom-nav-btn {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+  }
+
+  .pdp-zoom-prev-btn {
+    left: 8px !important;
+  }
+
+  .pdp-zoom-next-btn {
+    right: 8px !important;
+  }
+
+  .pdp-zoom-close-btn {
+    width: 38px !important;
+    height: 38px !important;
+    top: 10px !important;
+    right: 10px !important;
+  }
+
+  .pdp-zoom-pill {
+    bottom: 12px !important;
+    padding: 6px 14px !important;
+    font-size: 11px !important;
+    gap: 8px !important;
+    max-width: 90% !important;
+    white-space: nowrap !important;
+  }
+
+  .pdp-zoom-pill-desktop {
+    display: none !important;
+  }
+
+  .pdp-zoom-pill-mobile {
+    display: inline !important;
+  }
+
+  .pdp-zoom-reset-btn {
+    font-size: 11px !important;
+  }
+
+  /* 9. Checkout & Cart Modal */
+  .checkout-header-inner {
+    padding: 0 4px !important;
+    gap: 8px !important;
+  }
+
+  .checkout-stepper-divider {
+    display: none !important;
+  }
+
+  .checkout-secure-badge {
+    display: none !important;
+  }
+
+  .checkout-main-grid {
+    flex-direction: column !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .checkout-left-col {
+    width: 100% !important;
+    border-right: none !important;
+    padding: 12px 6px !important;
+  }
+
+  .checkout-right-col {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-top: 8px solid #f1f5f9 !important;
+    padding: 16px 10px !important;
+  }
+
+  /* 10. Orders & Wishlist Experience */
+  .wishlist-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .orders-hero-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 16px !important;
+    border-radius: 14px !important;
+    gap: 12px !important;
+  }
+
+  /* 11. Global Generic Modal Box Fix */
+  .modal-dialog-responsive {
+    width: calc(100vw - 20px) !important;
+    max-width: 100% !important;
+    max-height: 92vh !important;
+    overflow-y: auto !important;
+    border-radius: 16px !important;
+  }
+
+  /* 12. Admin & Seller Portal Navigation on Mobile */
+  .admin-dashboard-layout {
+    flex-direction: column !important;
+  }
+
+  .admin-sidebar-aside {
+    width: 100% !important;
+    height: auto !important;
+    position: static !important;
+    max-height: none !important;
+  }
+
+  /* 14. Customer Account / Profile Modal Mobile Optimization */
+  .profile-modal-overlay {
+    padding: 10px 8px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .profile-modal-card {
+    width: 100% !important;
+    max-width: calc(100vw - 16px) !important;
+    min-height: 480px !important;
+    max-height: 94vh !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .profile-modal-header {
+    padding: 14px 16px !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .profile-modal-user-meta {
+    max-width: calc(100vw - 120px) !important;
+  }
+
+  .profile-modal-tabs {
+    padding: 0 8px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  .profile-modal-tabs::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .profile-modal-tab-btn {
+    padding: 10px 14px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    gap: 6px !important;
+  }
+
+  .profile-modal-body {
+    padding: 16px 14px !important;
+    overflow-y: auto !important;
+    flex: 1 !important;
+  }
+
+  .profile-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .profile-form-actions {
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .profile-save-btn,
+  .profile-logout-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .profile-tab-header-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .profile-tab-header-row button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .profile-address-grid-2,
+  .profile-address-grid-3,
+  .profile-address-cards-grid,
+  .profile-upi-grid,
+  .profile-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .profile-card-expiry-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .profile-order-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .profile-order-actions-row {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  /* 15. Authentication Modal Mobile Optimization */
+  .auth-modal-overlay {
+    padding: 10px 8px !important;
+  }
+
+  .auth-modal-card {
+    width: 100% !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: 94vh !important;
+    border-radius: 18px !important;
+    overflow-y: auto !important;
+  }
+
+  .auth-modal-header {
+    padding: 16px 14px !important;
+  }
+
+  .auth-role-tabs {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .auth-role-tab-btn {
+    padding: 10px 6px !important;
+    font-size: 11px !important;
+    gap: 4px !important;
+  }
+
+  .auth-modal-body {
+    padding: 18px 14px !important;
+  }
+
+  /* 16. Cart Drawer Mobile Optimization */
+  .cart-drawer-panel {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}
+
+/* === VERY NARROW SCREENS (<= 360px) === */
+@media (max-width: 360px) {
+  .product-catalog-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .deals-spotlight-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* === ADMIN & SELLER SIDEBAR DEDICATED SCROLLBAR === */
+.admin-sidebar-scrollable-menu {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #0f172a;
+}
+
+.admin-sidebar-scrollable-menu::-webkit-scrollbar {
+  width: 5px;
+}
+
+.admin-sidebar-scrollable-menu::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.admin-sidebar-scrollable-menu::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+.admin-sidebar-scrollable-menu::-webkit-scrollbar-thumb:hover {
+  background: #ff3e6c;
+}
+
